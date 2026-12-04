@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'"><title>青樾 · 门店商机分诊</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f1e8;color:#182a26;font:16px/1.6 system-ui,-apple-system,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #bc7e28;outline-offset:3px}.wrap{width:min(1100px,calc(100% - 40px));margin:32px auto}.hero{background:#192e28;color:#f9f9ef;border-radius:26px;padding:clamp(25px,5vw,55px);position:relative;overflow:hidden}.hero:after{content:'';position:absolute;width:330px;height:330px;right:-50px;bottom:-200px;border:2px solid #a7ce8f;border-radius:50%;box-shadow:0 0 0 28px #a7ce8f20,0 0 0 58px #a7ce8f18;pointer-events:none}.eyebrow,.label{font-size:.77rem;font-weight:750;letter-spacing:.13em}.eyebrow{color:#b8d79e}.hero h1{font-size:clamp(2rem,6vw,4.2rem);line-height:1.05;margin:.4em 0;letter-spacing:-.06em}.hero p{margin:0;color:#d9e3d0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat{background:#fafbf4;padding:13px 19px;border-radius:15px;border:1px solid #d7ded1;color:#475c54}.stat strong{font-size:1.3rem;color:#1d3026;margin-right:8px}.grid{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:16px}.panel{background:#fdfdf8;border:1px solid #d7ded1;border-radius:20px;padding:22px;min-width:0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.panel h2{margin:0;font-size:1.3rem}.list{margin:14px 0 0;display:grid;gap:10px}.lead{display:block;text-align:left;padding:13px;border:1px solid #d7ded1;background:white;border-radius:12px;width:100%}.lead[aria-current=true]{border-color:#527758;background:#e7f0dd;box-shadow:inset 3px 0 #527758}.lead span{display:block;font-size:.83rem;color:#52645a}.label{color:#536a60}.pill{font-size:.77rem;padding:3px 10px;background:#e4eedb;border-radius:30px;font-weight:700}.pill.warn{background:#f7e7cb;color:#6e4910}.source{border-left:4px solid #78966c;background:#eff2e8;padding:12px 14px;margin:7px 0 16px}.next{margin:4px 0 18px}.primary{background:#294b39;color:white;border:0;border-radius:10px;padding:10px 15px;font-weight:700}.primary:disabled{background:#dde4dc;color:#42534b;cursor:not-allowed}.secondary{border:1px solid #c6d3c7;border-radius:10px;background:transparent;padding:9px 13px}.feedback{font-size:.9rem;margin:.8rem 0 0;color:#425b51;min-height:1.5em}footer{font-size:.82rem;color:#52645a;margin-top:16px}@media(max-width:640px){.wrap{width:calc(100% - 24px);margin:12px auto}.grid{grid-template-columns:1fr}.panel{padding:15px}.stat{padding:8px 10px;font-size:.8rem}.stat strong{display:block}}
+</style></head><body><main class="wrap">
+<header class="hero"><div class="eyebrow">青樾家居　/　交互原型 01</div><h1>门店商机分诊</h1><p>看原话，判断下一步。条件没问清，就先不跟单。</p></header>
+<section class="steps" aria-label="分诊进度"><div class="stat"><strong>03</strong>模拟线索</div><div class="stat"><strong id="pending">1</strong>待人工核对</div><div class="stat"><strong id="done">0</strong>进入本地清单</div></section>
+<div class="grid"><aside class="panel"><div class="row"><h2>线索收件箱</h2><button class="secondary" id="reset">重置</button></div><div class="list" id="list"></div></aside>
+<section class="panel" aria-label="线索详情"><div class="row"><h2 id="title"></h2><span class="pill" id="state"></span></div><p class="label" id="channel"></p><div class="label">消息原文 · 合成</div><blockquote class="source" id="quote"></blockquote><div class="label">建议下一步</div><p class="next" id="next"></p><div class="row"><button class="secondary" id="review" hidden>人工核对：记录澄清事项</button><button class="primary" id="add">加入本地待办</button></div><p class="feedback" role="status" id="feedback"></p></section></div>
+<footer>所有门店场景、消息与数据均为虚构。固定规则离线演示，不调用模型，不上传数据，不发送任何消息。刷新或重置即清空操作状态。</footer>
+</main><script>
+const records=[
+{title:'次卧柜体｜预约量尺',channel:'模拟门店咨询 · 09:12',quote:'次卧想做一排到顶柜，墙宽约 2.8 米。周六下午在家，可以安排量尺吗？',next:'由门店人员确认周六可预约时段，安排量尺后再出方案。不先承诺上门时段。'},
+{title:'阳台柜｜需求不完整',channel:'模拟公开留言 · 09:27',quote:'阳台能不能照你们图上的样子做？这周能装好吗？',next:'没有明确参考图、尺寸、安装地点或现场条件。先人工核对，再把澄清事项加入待办；不能承诺施工时间。',clarify:'人工已记录待澄清事项：核对参考图、阳台尺寸、安装地点及可施工时段。可安排澄清待办，报价和交期仍未确认。'},
+{title:'玄关收纳｜资料需求',channel:'模拟内容评论 · 09:46',quote:'玄关只有一米四宽，想放儿童车也想留个换鞋位，有没有平面布局示例？',next:'挑选窄玄关案例供店员核对，附注明确尺寸属于留言自述，不作上门测量结论。'}];
+const $=id=>document.getElementById(id);let selected=0,checked=false,todos=new Set();
+function draw(message='',focus=false){
+ $('pending').textContent=checked?'0':'1';$('done').textContent=todos.size;
+ const r=records[selected],list=$('list');list.replaceChildren();
+ records.forEach((item,i)=>{const b=document.createElement('button');b.className='lead';b.setAttribute('aria-current',i===selected?'true':'false');b.textContent=item.title;const s=document.createElement('span');s.textContent=todos.has(i)?'已加入本地待办':i===1&&!checked?'待人工核对':item.channel;b.append(s);b.onclick=()=>{selected=i;draw('',true)};list.append(b)});
+ const waiting=selected===1&&!checked, saved=todos.has(selected);
+ $('title').textContent=r.title;$('channel').textContent=r.channel;$('quote').textContent=r.quote;$('next').textContent=selected===1&&checked?r.clarify:r.next;
+ $('state').textContent=saved?'已加入待办':waiting?'待人工核对':selected===1?'可安排澄清':'可安排待办';
+ $('state').classList.toggle('warn',waiting);$('review').hidden=!waiting;$('add').disabled=waiting||saved;
+ $('add').textContent=saved?'已加入本地待办':selected===1&&checked?'加入澄清待办':'加入本地待办';
+ $('feedback').textContent=message||(waiting?'须先人工核对，暂不能加入待办。':'');
+ if(focus)list.children[selected].focus()
+}
+$('review').onclick=()=>{if(selected!==1||checked)return;checked=true;draw('已记录澄清事项。没有联系客户。');$('add').focus()};
+$('add').onclick=()=>{if((selected===1&&!checked)||todos.has(selected))return;todos.add(selected);draw('已加入本地清单，无消息发送。')};
+$('reset').onclick=()=>{selected=0;checked=false;todos=new Set();draw('已恢复演示初始状态。')};draw();
+</script></body></html>
